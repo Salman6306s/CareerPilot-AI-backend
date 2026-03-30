@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block title %}Resume Insights - CareerPilot Web{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <div>
+        <h1 class="gradient-text" style="font-size: 2.2rem; letter-spacing: -0.5px; margin-bottom: 8px;">Resume Insights</h1>
+        <p style="color: var(--text-muted); font-weight: 500;">Detailed AI analysis of your latest uploaded resume.</p>
+    </div>
+    {% if resume.file %}
+    <a href="{{ resume.file.url }}" target="_blank" class="btn btn-outline" style="border-radius: 100px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Download ATS PDF
+    </a>
+    {% endif %}
+</div>
+
+{% if not resume %}
+<div class="glass-card" style="padding: 40px; text-align: center;">
+    <h3 style="color: var(--text-main); margin-bottom: 12px;">No active resume found</h3>
+    <a href="{% url 'web_upload_resume' %}" class="btn btn-primary">Upload Now</a>
+</div>
+{% else %}
+
+<!-- Score Card -->
+<div class="glass-card" style="padding: 40px; margin-bottom: 30px; text-align: center; {% if resume.score >= 80 %}background: var(--success-bg); border-color: var(--success);{% elif resume.score >= 60 %}background: var(--warning-bg); border-color: var(--warning);{% else %}background: var(--danger-bg); border-color: var(--danger);{% endif %}">
+    <div style="font-size: 4rem; font-weight: 900; line-height: 1; {% if resume.score >= 80 %}color: var(--success);{% elif resume.score >= 60 %}color: var(--warning);{% else %}color: var(--danger);{% endif %}">
+        {{ resume.score }}<span style="font-size: 2rem;">/100</span>
+    </div>
+    <div style="font-size: 1.2rem; font-weight: 700; margin-top: 10px; {% if resume.score >= 80 %}color: var(--success);{% elif resume.score >= 60 %}color: var(--warning);{% else %}color: var(--danger);{% endif %}">
+        Overall Match Score
+    </div>
+</div>
+
+<div class="grid-2">
+    <!-- Strengths -->
+    <div class="glass-card" style="padding: 30px;">
+        <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 20px; color: var(--success); display: flex; align-items: center; gap: 10px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Key Strengths
+        </h3>
+        <ul style="list-style: none;">
+            {% for strength in resume.strengths %}
+            <li style="margin-bottom: 15px; display: flex; align-items: flex-start; gap: 12px;">
+                <div style="width: 24px; height: 24px; border-radius: 50%; background: var(--success-bg); color: var(--success); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div style="color: var(--text-main); font-weight: 500;">
+                    {{ strength }}
+                </div>
+            </li>
+            {% empty %}
+            <li style="color: var(--text-muted);">No strengths identified.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Improvements -->
+    <div class="glass-card" style="padding: 30px;">
+        <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 20px; color: var(--warning); display: flex; align-items: center; gap: 10px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Areas for Improvement
+        </h3>
+        <ul style="list-style: none;">
+            {% for imp in resume.improvements %}
+            <li style="margin-bottom: 15px; display: flex; align-items: flex-start; gap: 12px;">
+                <div style="width: 24px; height: 24px; border-radius: 50%; background: var(--warning-bg); color: var(--warning); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </div>
+                <div style="color: var(--text-main); font-weight: 500;">
+                    {{ imp }}
+                </div>
+            </li>
+            {% empty %}
+            <li style="color: var(--text-muted);">No improvements needed!</li>
+            {% endfor %}
+        </ul>
+        
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(0,0,0,0.05);">
+            <div style="font-weight: 600; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px;">Top Keywords Extracted</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                {% for key in resume.keywords %}
+                <span style="background: rgba(61,90,254,0.08); color: var(--primary); padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600;">{{ key }}</span>
+                {% empty %}
+                <span style="color: var(--text-muted); font-size: 0.9rem;">None</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

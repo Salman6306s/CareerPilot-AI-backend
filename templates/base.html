@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CareerPilot Web{% endblock %}</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="app-container">
+        {% if request.session.user_token %}
+        <nav class="navbar glass">
+            <a href="{% url 'web_dashboard' %}" class="nav-brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                CareerPilot
+            </a>
+            <div class="nav-links">
+                <a href="{% url 'web_dashboard' %}" class="nav-link">Home</a>
+                <a href="{% url 'web_careers' %}" class="nav-link">Careers</a>
+                <a href="{% url 'web_portfolio' %}" class="nav-link">Portfolio</a>
+                <a href="{% url 'web_logout' %}" class="nav-link" style="color: var(--danger)">Logout</a>
+            </div>
+        </nav>
+        {% endif %}
+
+        <main class="animate-slide-up">
+            {% if messages %}
+            <div class="messages mb-3">
+                {% for message in messages %}
+                <div class="glass-card {% if message.tags %}badge-{{ message.tags }}{% endif %}" style="padding: 12px 20px; font-weight: 600;">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

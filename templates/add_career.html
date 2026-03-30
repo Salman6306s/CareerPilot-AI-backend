@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Add Career - CareerPilot Web{% endblock %}
+
+{% block content %}
+<div class="glass-card" style="padding: 40px; max-width: 800px; margin: 0 auto; box-shadow: 0 12px 40px rgba(0,0,0,0.1);">
+    <div style="margin-bottom: 30px; text-align: center;">
+        <h1 class="gradient-text" style="font-size: 2.2rem; margin-bottom: 10px;">Post a New Career</h1>
+        <p style="color: var(--text-muted); font-size: 1.1rem; font-weight: 500;">Add a new career path to the CareerPilot database.</p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;">
+            <div class="form-group">
+                <label style="display: block; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Job Title</label>
+                <input type="text" name="title" class="form-input" placeholder="e.g. Senior Android Developer" required style="width: 100%;">
+            </div>
+            <div class="form-group">
+                <label style="display: block; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Company Name</label>
+                <input type="text" name="company" class="form-input" placeholder="e.g. Google" required style="width: 100%;">
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 24px;">
+            <label style="display: block; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Location</label>
+            <input type="text" name="location" class="form-input" placeholder="e.g. Remote or Mountain View, CA" required style="width: 100%;">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 24px;">
+            <label style="display: block; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Job Description</label>
+            <textarea name="description" class="form-input" placeholder="Give a detailed description of the role..." rows="5" required style="width: 100%; border-radius: 12px; padding: 12px;"></textarea>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 40px;">
+            <label style="display: block; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Requirements (Comma-Separated)</label>
+            <input type="text" name="requirements" class="form-input" placeholder="e.g. Kotlin, Jetpack Compose, Unit Testing" required style="width: 100%;">
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Separate skills with commas (e.g., Python, SQL, AWS)</p>
+        </div>
+
+        <div style="display: flex; gap: 16px; justify-content: center;">
+            <a href="{% url 'web_careers' %}" class="btn" style="background: rgba(0,0,0,0.05); color: var(--text-main); padding: 12px 30px; font-weight: 700; text-decoration: none; border-radius: 12px;">Cancel</a>
+            <button type="submit" class="btn btn-primary" style="padding: 12px 40px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 8px 25px rgba(61, 90, 254, 0.4);">
+                Save Career
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px;"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

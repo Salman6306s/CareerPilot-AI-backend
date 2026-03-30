@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}Login/Register - CareerPilot Web{% endblock %}
+
+{% block content %}
+<div class="glass-card" style="max-width: 450px; margin: 80px auto; padding: 40px;">
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h2 class="gradient-text" style="font-size: 2rem; margin-bottom: 8px;">Welcome Back</h2>
+        <p style="color: var(--text-muted); font-weight: 500;">Enter your details to proceed.</p>
+    </div>
+
+    <!-- Tabs -->
+    <div style="display: flex; gap: 10px; margin-bottom: 24px; padding: 6px; background: rgba(241,245,249,0.5); border-radius: 12px;">
+        <button id="tab-login" class="btn active" style="flex: 1; background: var(--surface); box-shadow: 0 2px 8px rgba(0,0,0,0.05); color: var(--primary);" onclick="switchTab('login')">Login</button>
+        <button id="tab-register" class="btn" style="flex: 1; background: transparent; color: var(--text-muted);" onclick="switchTab('register')">Register</button>
+    </div>
+
+    <form method="POST" action="{% url 'web_login' %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" id="form-action" value="login">
+        
+        <div id="register-fields" style="display: none;">
+            <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="full_name" class="form-input" placeholder="e.g. Alex Doe">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" name="email" class="form-input" placeholder="alex@example.com" required>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-input" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;" id="submit-btn">
+            Sign In
+        </button>
+    </form>
+</div>
+
+<script>
+    function switchTab(tab) {
+        document.getElementById('form-action').value = tab;
+        
+        if (tab === 'register') {
+            document.getElementById('tab-register').style.background = 'var(--surface)';
+            document.getElementById('tab-register').style.color = 'var(--primary)';
+            document.getElementById('tab-register').style.boxShadow = '0 2px 8px rgba(0,0,0,0.05)';
+            
+            document.getElementById('tab-login').style.background = 'transparent';
+            document.getElementById('tab-login').style.color = 'var(--text-muted)';
+            document.getElementById('tab-login').style.boxShadow = 'none';
+            
+            document.getElementById('register-fields').style.display = 'block';
+            document.getElementById('submit-btn').innerText = 'Create Account';
+        } else {
+            document.getElementById('tab-login').style.background = 'var(--surface)';
+            document.getElementById('tab-login').style.color = 'var(--primary)';
+            document.getElementById('tab-login').style.boxShadow = '0 2px 8px rgba(0,0,0,0.05)';
+            
+            document.getElementById('tab-register').style.background = 'transparent';
+            document.getElementById('tab-register').style.color = 'var(--text-muted)';
+            document.getElementById('tab-register').style.boxShadow = 'none';
+            
+            document.getElementById('register-fields').style.display = 'none';
+            document.getElementById('submit-btn').innerText = 'Sign In';
+        }
+    }
+</script>
+{% endblock %}
